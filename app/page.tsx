@@ -77,7 +77,7 @@ export default function Home() {
       .on("postgres_changes",{event:"*",schema:"public",table:"votes",filter:`room_id=eq.${room.id}`},()=>refresh(room.code))
       .subscribe();
     const poll = setInterval(()=>refresh(room.code),3500);
-    return ()=>{supabase.removeChannel(channel);clearInterval(poll);};
+    return ()=>{supabase?.removeChannel(channel);clearInterval(poll);};
   },[room?.id,room?.code,refresh]);
 
   const action = async (fn:string,args:Record<string,unknown>,refreshCode?:string) => {
